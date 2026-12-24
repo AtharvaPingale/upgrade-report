@@ -111,6 +111,12 @@ upgrade-report run
 upgrade-report aa               # once per dataset: confirm baseline vs itself is Ship
 ```
 
+To tidy up afterwards, `upgrade-report clean` lists the generated files and, once
+you confirm, removes them and keeps each `report.md`. That covers the JSON and
+HTML reports, the cache (`--keep-cache` keeps it, so the next run does not pay for
+the same calls again) and the files from `init`, but those only if you have edited
+none of them and git does not track them.
+
 If `aa` does not return Ship, the tool is too noisy for this dataset and
 config: add repeats or examples before trusting a verdict. Then wire up CI with
 [ci.md](ci.md).

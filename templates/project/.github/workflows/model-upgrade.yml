@@ -1,18 +1,14 @@
 # Runs upgrade-report on PRs that change the model config, prompts, or retrieval
 # code, and on pushes to main (which keeps the baseline cache warm for PRs).
 # Make the `upgrade-report / report` and `upgrade-report / acknowledge` checks
-# required in branch protection.
+# required in branch protection. They run on every PR, and pass right away when none
+# of the `paths` below changed (a path filter on `pull_request` would leave required
+# checks pending forever on unrelated PRs).
 name: model-upgrade
 
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled]
-    paths:
-      - config.yaml
-      - pricing.yaml
-      - prompts/**
-      - upgrade_eval/**
-      # - app/retrieval/**          # your retrieval code
   push:
     branches: [main]
     paths:
@@ -20,6 +16,7 @@ on:
       - pricing.yaml
       - prompts/**
       - upgrade_eval/**
+      # - app/retrieval/**          # your retrieval code; keep in step with `paths` below
 
 concurrency:
   group: model-upgrade-${{ github.ref }}
@@ -34,4 +31,9 @@ jobs:
       pull-requests: write
     with:
       config: config.yaml
+      paths: |
+        config.yaml
+        pricing.yaml
+        prompts/**
+        upgrade_eval/**
     secrets: inherit

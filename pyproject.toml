@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "upgrade-report"
-version = "0.1.0"
+version = "0.2.0"
 description = "Compare a baseline and a candidate LLM configuration with paired statistics and get a Ship / Ship with caveats / Don't ship verdict."
 readme = "README.md"
 license = "MIT"

@@ -7,7 +7,7 @@
 #   exit 20 Don't ship         → `report` fails (make it a required check)
 #   exit 2  tool/config error  → `report` fails
 #
-# Call it from a project workflow with path filters; see
+# Call it from a project workflow, with the relevant paths in the `paths` input; see
 # templates/project/.github/workflows/model-upgrade.yml.
 name: upgrade-report
 
@@ -38,6 +38,13 @@ on:
         description: Directory holding the SQLite eval cache (see cache.path in config).
         type: string
         default: .upgrade-report
+      paths:
+        description: >-
+          Newline-separated git pathspecs, relative to the repository root. On pull requests that
+          change none of them the checks pass without running the eval. Empty: always run. Use this
+          instead of `on.pull_request.paths`, which leaves required checks pending forever.
+        type: string
+        default: ""
     outputs:
       verdict:
         value: ${{ jobs.report.outputs.verdict }}
@@ -72,18 +79,56 @@ jobs:
       CACHE_BRANCH: ${{ github.head_ref || github.ref_name }}
       BASE_BRANCH: ${{ github.base_ref || github.event.repository.default_branch }}
     steps:
+      # An acknowledgement covers the caveats the reviewer read, not those of later commits.
+      - name: Withdraw acknowledgement after new commits
+        if: >-
+          github.event_name == 'pull_request' && github.event.action == 'synchronize' &&
+          contains(github.event.pull_request.labels.*.name, inputs.ack-label)
+        uses: actions/github-script@v7
+        env:
+          ACK_LABEL: ${{ inputs.ack-label }}
+        with:
+          script: |
+            try {
+              await github.rest.issues.removeLabel({
+                ...context.repo, issue_number: context.issue.number, name: process.env.ACK_LABEL });
+            } catch (e) {
+              if (e.status !== 404) throw e;  // already removed
+            }
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0  # --baseline-ref reads the base branch's tree
 
+      - name: Check for relevant changes
+        id: changes
+        working-directory: ${{ github.workspace }}
+        env:
+          PATHS: ${{ inputs.paths }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          relevant=true
+          mapfile -t specs < <(printf '%s\n' "$PATHS" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//; /^$/d')
+          if [ -n "$BASE_REF" ] && [ "${#specs[@]}" -gt 0 ]; then
+            changed=$(git diff --name-only "origin/$BASE_REF...HEAD" -- "${specs[@]}")
+            if [ -z "$changed" ]; then
+              relevant=false
+              echo "No relevant changes: skipping the eval."
+            fi
+          fi
+          echo "relevant=$relevant" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-python@v5
+        if: steps.changes.outputs.relevant == 'true'
         with:
           python-version: ${{ inputs.python-version }}
 
       - name: Install
+        if: steps.changes.outputs.relevant == 'true'
         run: ${{ inputs.install }}
 
       - name: Restore eval cache
+        if: steps.changes.outputs.relevant == 'true'
         uses: actions/cache/restore@v4
         with:
           path: ${{ inputs.working-directory }}/${{ inputs.cache-dir }}
@@ -94,6 +139,7 @@ jobs:
 
       - name: Run upgrade-report
         id: run
+        if: steps.changes.outputs.relevant == 'true'
         run: |
           set +e
           args=(run --config "${{ inputs.config }}" --out reports)
@@ -107,7 +153,7 @@ jobs:
           exit 0
 
       - name: Save eval cache
-        if: always()
+        if: always() && steps.changes.outputs.relevant == 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ inputs.working-directory }}/${{ inputs.cache-dir }}
@@ -142,7 +188,7 @@ jobs:
             }
 
       - name: Gate on verdict
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.changes.outputs.relevant == 'true'
         env:
           CODE: ${{ steps.run.outputs.code }}
         run: |
@@ -163,7 +209,8 @@ jobs:
     steps:
       - name: Require acknowledgement label
         env:
-          ACKED: ${{ contains(github.event.pull_request.labels.*.name, inputs.ack-label) }}
+          # On `synchronize` the event still lists the label that was just withdrawn.
+          ACKED: ${{ github.event.action != 'synchronize' && contains(github.event.pull_request.labels.*.name, inputs.ack-label) }}
         run: |
           if [ "$ACKED" = "true" ]; then
             echo "Caveats acknowledged."

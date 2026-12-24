@@ -134,6 +134,25 @@ Candidate ({{ ex.candidate_score|num(2) }}):
 | Latency p50 | {{ c.latency.baseline.p50_s|secs }} | {{ c.latency.candidate.p50_s|secs }} | {{ c.latency.p50_change_pct|change_pct }} |
 | Latency p95 | {{ c.latency.baseline.p95_s|secs }} | {{ c.latency.candidate.p95_s|secs }} | {{ c.latency.p95_change_pct|change_pct }} |
 
+{# absent from reports written before this table existed #}
+{% set token_rows = c.tokens_per_example | default([]) %}
+{% set token_limit = r.max_examples | default(10) %}
+{% if example_limit is not none and example_limit < token_limit %}{% set token_limit = example_limit %}{% endif %}
+{% if token_rows and token_limit %}
+<details><summary>Tokens per example ({{ token_rows|length }}{% if token_rows|length > token_limit %}, showing the {{ token_limit }} largest changes{% endif %})</summary>
+
+| Example | Question | Baseline in / out | Candidate in / out | Δ total | Baseline cost | Candidate cost |
+|---|---|--:|--:|--:|--:|--:|
+{% for t in token_rows[:token_limit] %}
+| `{{ t.example_id|cell(60) }}` | {{ t.inputs|question|cell(80) }} | {% if t.baseline %}{{ t.baseline.input|num(0) }} / {{ t.baseline.output|num(0) }}{% else %}—{% endif %} | {% if t.candidate %}{{ t.candidate.input|num(0) }} / {{ t.candidate.output|num(0) }}{% else %}—{% endif %} | {{ t.total_delta|signed(0) }} | {{ (t.baseline.usd if t.baseline else none)|usd }} | {{ (t.candidate.usd if t.candidate else none)|usd }} |
+{% endfor %}
+
+Average per call across repeats.{% if token_rows|length > token_limit %} Every example is in `report.json` under `tokens_per_example`.{% endif %}
+
+
+</details>
+
+{% endif %}
 ### Behavior
 
 {% set b = c.behavior %}

@@ -141,6 +141,18 @@ Candidate (1.00):
 | Latency p50 | 1.20 s | 0.90 s | −25% |
 | Latency p95 | 3.40 s | 2.60 s | −24% |
 
+<details><summary>Tokens per example (80, showing the 3 largest changes)</summary>
+
+| Example | Question | Baseline in / out | Candidate in / out | Δ total | Baseline cost | Candidate cost |
+|---|---|--:|--:|--:|--:|--:|
+| `q0-0013` | What is the value for item 13? | 1200 / 5 | 1200 / 9 | +4 | $0.0037 | $0.0031 |
+| `q0-0012` | What is the value for item 12? | 1200 / 5 | 1200 / 8 | +3 | $0.0037 | $0.0031 |
+| `q0-0021` | What is the value for item 21? | 1200 / 5 | 1200 / 8 | +3 | $0.0037 | $0.0031 |
+
+Average per call across repeats. Every example is in `report.json` under `tokens_per_example`.
+
+</details>
+
 ### Behavior
 
 | | Baseline | Candidate | Change |
@@ -168,9 +180,9 @@ Candidate (1.00):
 
 | Arm | Model | Prompt | Prompt hash | Code version | Repeats (cached / run / errors) |
 |---|---|---|---|---|---|
-| baseline | `fake-good-a` | `prompts/answer@v1` | `7e76538bbb6f9aec` | `157d0c0ec53475bc` | [r0](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 · [r1](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 · [r2](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 |
-| candidate | `fake-verbose` | `prompts/answer@v1` | `7e76538bbb6f9aec` | `157d0c0ec53475bc` | [r0](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 · [r1](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 · [r2](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 |
-| adapted_candidate | `fake-good-b` | `prompts/answer@v2` | `a9344673f453c8c5` | `157d0c0ec53475bc` | [r0](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 · [r1](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 · [r2](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 |
+| baseline | `fake-good-a` | `prompts/answer@v1` | `7e76538bbb6f9aec` | `f6722b597a2bcabe` | [r0](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 · [r1](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 · [r2](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 |
+| candidate | `fake-verbose` | `prompts/answer@v1` | `7e76538bbb6f9aec` | `f6722b597a2bcabe` | [r0](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 · [r1](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 · [r2](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 |
+| adapted_candidate | `fake-good-b` | `prompts/answer@v2` | `a9344673f453c8c5` | `f6722b597a2bcabe` | [r0](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 · [r1](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 · [r2](https://smith.langchain.com/o/org-id/projects/p/exp-id) 0/80/0 |
 
 Config `fb88903d973ebffe` · dataset `dataset.jsonl` @ `65177bd35a7a14ba` · judge `fake-judge-2025-10` · upgrade-report 0.1.0 · 2026-01-15T12:00:00+00:00
 

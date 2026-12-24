@@ -66,7 +66,7 @@ class MetricResult:
     ci: tuple[float, float] | None
     noise_floor: float | None
     mde: float | None
-    status: str  # fail | within_noise | improved | regressed | pass | missing
+    status: str  # fail | within_noise | improved | regressed | inconclusive | pass | missing
     blocking: bool = False
     within_noise: bool = False
     flips: McNemarResult | None = None
@@ -101,16 +101,20 @@ def compare_metric(name: str, role: str, kind: str, base: np.ndarray, cand: np.n
     within = nf is not None and abs(delta) <= nf
     flips = mcnemar(base_ex[paired] >= 0.5, cand_ex[paired] >= 0.5) if kind == "binary" else None
 
-    blocking, reason, plain = False, None, None
+    blocking, inconclusive, reason, plain = False, False, None, None
     label = name.replace("_", " ")
     if role == "primary":
-        # Non-inferiority: block when the candidate is worse beyond the noise floor
-        # and the CI cannot rule out a drop larger than the margin.
+        # Block when the candidate is worse beyond the noise floor, the CI cannot rule
+        # out a drop larger than the margin, and the CI excludes zero. The noise floor
+        # only covers run-to-run variation; a different but equally good model also
+        # differs from example to example, and only the CI accounts for that.
         margin = decision.primary_margin
-        if delta < -(nf or 0.0) and ci.low < margin:
-            blocking = True
-            reason = (f"{name} (primary): CI lower bound {ci.low:+.3f} is below the margin {margin:+.3f} "
-                      f"(Δ {delta:+.3f}{_nf_text(nf)})")
+        at_risk = delta < -(nf or 0.0) and ci.low < margin
+        blocking = at_risk and ci.high < 0
+        inconclusive = at_risk and not blocking
+        if blocking:
+            reason = (f"{name} (primary): CI [{ci.low:+.3f}, {ci.high:+.3f}] is entirely below zero and reaches "
+                      f"past the margin {margin:+.3f} (Δ {delta:+.3f}{_nf_text(nf)})")
             plain = (f"The main measure, {label}, is lower and we cannot rule out a drop larger than the "
                      "agreed tolerance.")
     elif role == "guardrail":
@@ -126,6 +130,8 @@ def compare_metric(name: str, role: str, kind: str, base: np.ndarray, cand: np.n
         status = "fail"
     elif within:
         status = "within_noise"
+    elif inconclusive:
+        status = "inconclusive"
     elif ci.low > 0:
         status = "improved"
     elif ci.high < 0:

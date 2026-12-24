@@ -15,7 +15,8 @@ is calibrated. Code references are to `upgrade_report/`.
    one LangSmith experiment when tracing is on (`tracing.py`).
 4. **Score** every output with the project's evaluators and the pinned judge
    (`scoring.py`). Scores are cached under `(run_key, scorer_key)`; the scorer
-   key covers the judge configuration and the evaluators' source.
+   key covers the judge configuration and the evaluators' module files. Evaluator
+   failures are retried on the next run.
 5. **Aggregate per example.** Continuous scores are averaged across repeats.
    Pass/fail metrics use the per-example pass rate; its majority (≥ 0.5) feeds
    McNemar and the flip lists.
@@ -29,8 +30,9 @@ is calibrated. Code references are to `upgrade_report/`.
   reference outputs, metadata). Editing one example changes it.
 - `prompt_hash` covers the prompt reference and, if it names a local file, the
   file's content.
-- `target_version` hashes the files under `target_paths` as git blob SHAs, only
-  counting tracked files inside a git repository. Because the same digest can
+- `target_version` hashes the files under `target_paths` as git blob SHAs. Inside
+  a git repository that is tracked files plus untracked files git does not
+  ignore, so new code counts before it is added. Because the same digest can
   be computed from a git ref, `--baseline-ref origin/main` finds the baseline
   that main's CI run cached, even when the PR changes code or local prompts.
   Without a matching cache entry the baseline runs with the PR's code and the
@@ -100,19 +102,27 @@ Evaluated in order.
 
 **Don't ship** if any of:
 
-- **Primary:** the delta is below minus the noise floor **and** the CI lower
-  bound is below `primary_margin`. The first condition applies the plan's rule
+- **Primary:** the delta is below minus the noise floor, the CI lower bound is
+  below `primary_margin`, **and** the whole CI is below zero. The first condition applies the plan's rule
   that within-noise differences never trigger a regression; it also means an
   observed improvement never blocks, which keeps the verdict monotonic in the
-  delta.
+  delta. The last is a refinement over the plan: the noise floor covers only
+  run-to-run variation, and is near zero for deterministic outputs or a single
+  repeat. A different but equally good model still differs from example to
+  example, and without this condition it was blocked in about 40% of simulated
+  runs on 80 to 300 examples.
 - **Guardrail:** the CI sits entirely below minus the noise floor (or the
   absolute `guardrail_tolerance`), and the delta is not within noise.
 - The primary metric has no paired scores at all.
 
 **Ship with caveats** if nothing blocks but any of:
 
-- a behavior flag (length, refusals, format failures, target errors, latency);
-- cost per query above `cost_increase_pct`;
+- a possible primary regression: the first two blocking conditions hold but the
+  CI includes zero (status `inconclusive`);
+- a behavior flag (length or refusals in either direction; more format failures,
+  more target errors, higher latency);
+- cost per query above `cost_increase_pct`, or unknown for the candidate while
+  known for the baseline;
 - a slice regression (directional-only or not);
 - primary MDE larger than the margin;
 - otherwise, the primary CI crosses the margin while the delta is within noise
@@ -149,7 +159,9 @@ cost. The exit code follows the recommended arm.
 Per-call cost uses the call's token usage per model and `pricing.yaml`; the
 per-query cost is the mean over successful calls, and the monthly projection
 multiplies it by `traffic.monthly_queries`. Latency is wall-clock per successful
-call (retries excluded), reported as p50 and p95. The eval run's own cost
+call (retries excluded), reported as p50 and p95. Interleaving makes it a
+same-time comparison only for calls made in the same run; when either arm came
+from the cache the report adds a caveat. The eval run's own cost
 covers target calls actually executed (not cache hits) plus judge calls.
 
 ## The judge
@@ -159,7 +171,8 @@ configuration is part of the score cache key and recorded in the report, and
 each response's reported model id is checked against the pin
 (`JudgeDriftError`, exit code 2). The built-in Anthropic adapter deliberately
 does not enable server-side model fallbacks, because a fallback would swap the
-judge. Refusals and truncated replies raise instead of producing a score.
+judge. Refusals, truncated replies and replies with missing or invalid fields
+raise instead of producing a score.
 
 ## Evidence
 
@@ -172,9 +185,10 @@ Run by the test suite (`tests/stats`, `tests/test_calibration.py`):
 | Detection at a true effect equal to the MDE | 72–88% (target 80%) |
 | A/A differences within the noise floor | ≥ 95% |
 | **A/A verdict = Ship** (300 examples, 3 repeats, 5 slices incl. one of 8) | **97.2%** over 500 simulated runs (target ≥ 95%); end-to-end A/A through the CLI also checked |
-| Primary drop equal to the margin (−0.02) | Don't ship 90% |
-| Primary drop 1.5× / 2× the margin | Don't ship 100% |
+| Primary drop equal to the margin (−0.02) | Don't ship 94.5% of 200 runs |
+| Primary drop 1.5× / 2× the margin | Don't ship 99.5% / 100% of 200 runs |
+| Different but equally accurate candidate, deterministic outputs (n = 80 to 1,000) | Don't ship 1–3% of 400 runs (17–44% before the zero-exclusion condition) |
 | Fake candidate failing a fixed 10% of examples | Don't ship in every seed, flagged examples overlap the injected ones |
 
 In the A/A simulation the most common false caveat was the 8-example
-directional slice (1.2% of runs), followed by a primary false block (0.6%).
+directional slice (1.2% of runs), followed by a primary false block (0.4%).

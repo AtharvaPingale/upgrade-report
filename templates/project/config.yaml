@@ -1,5 +1,5 @@
 # upgrade-report configuration. Paths are relative to this file.
-# Reference: https://<internal-docs>/upgrade-report/configuration  (docs/configuration.md)
+# Reference: https://github.com/atharvapingale/upgrade-report/blob/main/docs/configuration.md
 
 project: my-project
 

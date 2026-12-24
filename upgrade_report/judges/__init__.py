@@ -17,7 +17,7 @@ from importlib.metadata import entry_points
 from typing import Any, Callable
 
 from ..config import DEFAULT_REFUSAL_PATTERNS
-from ..errors import ConfigError
+from ..errors import ConfigError, JudgeError
 from ..judge import Judge, parse_json_reply
 
 REGISTRY: dict[str, Callable[..., Any]] = {}
@@ -60,6 +60,13 @@ def _contexts(outputs: dict) -> list[str]:
     return [c if isinstance(c, str) else json.dumps(c, default=str) for c in raw]
 
 
+def _count(reply: dict, key: str) -> int:
+    value = reply.get(key)
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0 or value != int(value):
+        raise JudgeError(f"judge reply needs a non-negative whole number {key!r}, got {value!r}")
+    return int(value)
+
+
 _GRADER_SYSTEM = (
     "You grade answers produced by an AI system. Judge only what is asked. "
     "Reply with a single JSON object and nothing else."
@@ -79,7 +86,10 @@ def correctness(inputs: dict, outputs: dict, reference_outputs: dict | None, jud
         'facts are not. Reply as {"correct": true|false, "reason": "<one sentence>"}.'
     )
     reply = parse_json_reply(judge.complete(prompt, system=_GRADER_SYSTEM))
-    return bool(reply.get("correct"))
+    verdict = reply.get("correct")
+    if not isinstance(verdict, bool):
+        raise JudgeError(f"judge reply needs true or false for 'correct', got {verdict!r}")
+    return verdict
 
 
 @register("faithfulness", "How much of the answer is supported by the retrieved sources (0 to 1).")
@@ -96,9 +106,10 @@ def faithfulness(inputs: dict, outputs: dict, judge: Judge) -> float:
         "An answer with no factual claims (for example a refusal) has total 0."
     )
     reply = parse_json_reply(judge.complete(prompt, system=_GRADER_SYSTEM))
-    total = int(reply.get("total") or 0)
-    supported = int(reply.get("supported") or 0)
-    return 1.0 if total == 0 else max(0.0, min(1.0, supported / total))
+    total, supported = _count(reply, "total"), _count(reply, "supported")
+    if supported > total:
+        raise JudgeError(f"judge reply counts {supported} supported claims out of {total}")
+    return 1.0 if total == 0 else supported / total
 
 
 @register("answer_relevance", "How directly the answer addresses the question (0 to 1).")

@@ -3,14 +3,13 @@
 ## PR check
 
 `.github/workflows/upgrade-report.yml` is a reusable workflow. A project calls
-it from a workflow with path filters (scaffolded by `init` as
+it from a small workflow (scaffolded by `init` as
 `.github/workflows/model-upgrade.yml`):
 
 ```yaml
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
-    paths: [config.yaml, pricing.yaml, "prompts/**", "app/retrieval/**"]
+    types: [opened, synchronize, reopened, labeled]   # no path filter here, see below
   push:
     branches: [main]
     paths: [config.yaml, pricing.yaml, "prompts/**", "app/retrieval/**"]
@@ -23,6 +22,11 @@ jobs:
       pull-requests: write
     with:
       config: config.yaml
+      paths: |
+        config.yaml
+        pricing.yaml
+        prompts/**
+        app/retrieval/**
     secrets: inherit
 ```
 
@@ -44,7 +48,14 @@ What it does:
 | 20 | Don't ship | fail | skipped |
 | 2 | Tool or config error | fail | skipped |
 
-Make both checks required in branch protection. Adding the label re-runs the
+Make both checks required in branch protection. List the files that matter in the
+`paths` input, not in a `pull_request` path filter: GitHub leaves a required
+check pending forever when a path filter skips its workflow, which would block
+every unrelated PR. With the input, PRs that change none of the paths pass
+without running the eval.
+
+Pushing new commits removes the acknowledgement label, because the new report
+may have different caveats. Adding the label re-runs the
 workflow (the caller listens for `labeled`); everything is cached by then, so
 the re-run is quick.
 
@@ -59,6 +70,7 @@ Pushes to main keep the baseline cache warm, keyed by main's code.
 | `python-version` | `3.12` |
 | `install` | `pip install -e . "upgrade-report @ git+https://github.com/atharvapingale/upgrade-report@v1"` (use `upgrade-report[anthropic]` for the built-in Claude judge) |
 | `ack-label` | `upgrade-report-acknowledged` |
+| `paths` | empty (always run) |
 | `cache-dir` | `.upgrade-report` (must contain `cache.path`) |
 
 Secrets passed through: `LANGSMITH_API_KEY`, `ANTHROPIC_API_KEY`,
@@ -101,5 +113,5 @@ schedule:
 The first run only records the models that exist today (pass
 `--include-existing` to evaluate them too). Models that error are retried on
 the next run. Add prices for new models to `pricing.yaml`, or their cost is
-reported as unknown. `init` scaffolds `.github/workflows/model-watch.yml`, which
+unknown and the best possible verdict is Ship with caveats. `init` scaffolds `.github/workflows/model-watch.yml`, which
 runs this every weekday and keeps the state file in the Actions cache.

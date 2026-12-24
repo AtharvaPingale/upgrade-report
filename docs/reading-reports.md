@@ -8,8 +8,8 @@
 - **Ship with caveats**: nothing blocks, but something needs a person to decide.
   The reasons are listed at the top. In CI this needs a reviewer's
   acknowledgement label.
-- **Don't ship**: the primary metric may have dropped by more than the margin,
-  or a guardrail clearly regressed.
+- **Don't ship**: the primary metric clearly dropped, possibly by more than the
+  margin, or a guardrail clearly regressed.
 
 The rules are *non-inferiority*, not superiority. An upgrade usually has to be
 "not meaningfully worse, and cheaper or faster", not "strictly better".
@@ -34,7 +34,7 @@ The rules are *non-inferiority*, not superiority. An upgrade usually has to be
 | Δ | Candidate minus baseline |
 | 95% CI | Paired bootstrap interval for Δ |
 | Noise floor | How much this metric moves between identical runs, at the resolution of an R-repeat average |
-| Status | `fail` (blocks), `within noise`, `improved`, `worse, not blocking`, `pass` (no meaningful drop) |
+| Status | `fail` (blocks), `within noise`, `improved`, `worse, not blocking`, `inconclusive` (may be a real drop, but the CI includes zero), `pass` (no meaningful drop) |
 
 Under the table: the margin, the primary metric's minimum detectable effect
 (MDE), and pass/fail flips with McNemar p-values. If the MDE is larger than
@@ -58,8 +58,12 @@ that matches the majority outcome), and LangSmith trace links.
 ## Cost, latency, behavior
 
 Cost per query is the mean over successful calls, priced from `pricing.yaml`;
-the monthly figure multiplies by `traffic.monthly_queries`. Latency is p50/p95
-per arm; calls are interleaved, so the arms are comparable. Behavior rows show
+the monthly figure multiplies by `traffic.monthly_queries`. *Tokens per example*
+lists the examples whose token use changed most, averaged over repeats;
+`report.json` has every example (`tokens_per_example`). Latency is p50/p95
+per arm; calls that run together are interleaved, so the arms are comparable. When
+one arm came from the cache (usual in CI), its latency was measured earlier, and
+the caveats say so. Behavior rows show
 what averages hide: longer answers, more refusals, format breaks, errors, tool
 use. The pairwise judge line gives the share of sampled comparisons where the
 judge preferred the candidate (ties count half), with a 95% CI.
