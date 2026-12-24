@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import inspect
+import sys
 import threading
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
@@ -16,6 +16,7 @@ from .dataset import Dataset, Example
 from .errors import ConfigError, JudgeDriftError
 from .judge import Judge
 from .loader import load_object
+from .pool import run_all
 from .records import ArmRun, ExampleScores, RunRecord
 
 _KNOWN_ARGS = {"inputs", "outputs", "reference_outputs", "run", "example", "judge", "metadata"}
@@ -33,11 +34,22 @@ class Evaluator:
 
 
 def _source_hash(obj: Any, ref: str) -> str:
-    try:
-        src = inspect.getsource(obj if not hasattr(obj, "evaluate_run") else type(obj))
-    except (OSError, TypeError):
-        src = ref
-    return stable_hash([ref, getattr(obj, "__name__", ""), src], 12)
+    """Covers the whole module file, so edits to helpers and constants next to the evaluator count.
+
+    Both the module named in the reference and the one that defines the evaluator are
+    hashed (they differ for re-exports). Code they import from elsewhere is not covered.
+    """
+    owner = inspect.unwrap(obj) if inspect.isroutine(obj) else type(obj)
+    names = {getattr(owner, "__module__", None)}
+    if not ref.startswith("registry:"):
+        names.add(ref.split(":", 1)[0])
+    sources = []
+    for name in sorted(filter(None, names)):
+        try:
+            sources.append([name, Path(inspect.getsourcefile(sys.modules[name])).read_text()])
+        except (KeyError, OSError, TypeError, UnicodeDecodeError):
+            continue
+    return stable_hash([ref, getattr(obj, "__name__", ""), sources], 12)
 
 
 def load_evaluator(ref: str, base_dir: Path) -> Evaluator:
@@ -148,17 +160,18 @@ class Scorer:
     def score(self, arm_runs: list[ArmRun], dataset: Dataset) -> dict[str, ExampleScores]:
         by_id = dataset.by_id()
         out: dict[str, ExampleScores] = {}
-        todo: list[tuple[ArmRun, RunRecord]] = []
+        todo: list[tuple[ArmRun, RunRecord, dict]] = []
         for ar in arm_runs:
             cached = self.cache.load_scores(ar.key, self.key)
             out[ar.key] = {}
             for eid, rec in ar.records.items():
                 if not rec.ok:
                     continue
-                if eid in cached:
-                    out[ar.key][eid] = cached[eid]
-                else:
-                    todo.append((ar, rec))
+                prior = cached.get(eid, {})
+                if eid in cached and not prior.get("_errors"):
+                    out[ar.key][eid] = prior
+                else:  # never scored, or some evaluators failed last time: those are retried
+                    todo.append((ar, rec, prior))
         if not todo:
             return out
         if any(e.uses_judge for e in self.evaluators) and not self.judge.available:
@@ -167,12 +180,14 @@ class Scorer:
         lock = threading.Lock()
         done = 0
 
-        def work(item: tuple[ArmRun, RunRecord]) -> None:
+        def work(item: tuple[ArmRun, RunRecord, dict]) -> None:
             nonlocal done
-            ar, rec = item
-            scores = score_record(self.evaluators, by_id[rec.example_id], rec, self.judge)
+            ar, rec, prior = item
+            evaluators = [e for e in self.evaluators if not prior or e.name in prior["_errors"]]
+            new = score_record(evaluators, by_id[rec.example_id], rec, self.judge)
+            scores = {**{k: v for k, v in prior.items() if k != "_errors"}, **new}
             self.cache.save_scores(ar.key, self.key, rec.example_id, scores)
-            self.sink.log_scores(ar, rec.run_id, scores)
+            self.sink.log_scores(ar, rec.run_id, new)
             with lock:
                 out[ar.key][rec.example_id] = scores
                 done += 1
@@ -180,8 +195,6 @@ class Scorer:
                 if done % step == 0 or done == len(todo):
                     self.log(f"  scored: {done}/{len(todo)}")
 
-        with ThreadPoolExecutor(max_workers=self.concurrency) as pool:
-            for f in [pool.submit(work, item) for item in todo]:
-                f.result()
+        run_all(work, todo, self.concurrency)
         self.scored_now = len(todo)
         return out

@@ -44,7 +44,7 @@ def guarded(fn):
     def wrapper(*args, **kwargs):
         try:
             return fn(*args, **kwargs)
-        except typer.Exit:
+        except (typer.Exit, typer.Abort):
             raise
         except UpgradeReportError as exc:
             _err(str(exc))
@@ -232,6 +232,41 @@ def scheduled(
             fh.write(result.summary_md)
     if any(r["verdict"] == "error" for r in result.results):
         raise typer.Exit(2)
+
+
+@app.command()
+@guarded
+def clean(
+    config: ConfigOpt = Path("config.yaml"),
+    out: OutOpt = None,
+    keep_cache: Annotated[bool, typer.Option(
+        "--keep-cache", help="Keep cached model calls, so the next run does not pay for them again.")] = False,
+    yes: Annotated[bool, typer.Option("--yes", "-y", help="Do not ask for confirmation.")] = False,
+) -> None:
+    """Remove generated files (JSON, HTML, cache, unedited `init` files); keep each report.md."""
+    from .cleanup import apply_clean, plan_clean
+    from .config import CacheConfig
+
+    base = config.parent
+    cache = load_config(config).cache.path if config.exists() else CacheConfig().path
+    plan = plan_clean(base, out or base / "reports", base / cache, _template_dir(), keep_cache)
+    for note in plan.notes:
+        typer.echo(note)
+    if not plan.remove:
+        typer.echo("Nothing to remove.")
+        return
+    typer.echo("Will remove:")
+    for f in plan.remove:
+        typer.echo(f"  {f}")
+    if any(f.name.startswith(Path(cache).name) for f in plan.remove):
+        typer.echo("This includes the cache: the next run pays for every model call again (--keep-cache avoids that).")
+    if not yes and not typer.confirm("Remove these files?"):
+        typer.echo("Nothing removed.")
+        return
+    apply_clean(plan, base)
+    typer.echo(f"Removed {len(plan.remove)} files.")
+    for md in plan.reports:
+        typer.echo(f"kept {md}")
 
 
 def main() -> None:

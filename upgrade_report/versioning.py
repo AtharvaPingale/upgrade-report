@@ -14,7 +14,8 @@ from pathlib import Path
 
 from .errors import ConfigError
 
-_SKIP_DIRS = {"__pycache__", ".git", ".venv", "venv", "node_modules", ".upgrade-report", ".pytest_cache"}
+_SKIP_DIRS = {"__pycache__", ".git", ".venv", "venv", "node_modules", ".upgrade-report", ".pytest_cache",
+              ".ruff_cache", ".mypy_cache"}
 _SKIP_SUFFIXES = {".pyc", ".pyo"}
 _PROMPT_SUFFIXES = ["", ".txt", ".md", ".j2", ".jinja", ".jinja2", ".prompt", ".yaml", ".yml", ".json"]
 
@@ -38,7 +39,7 @@ def repo_root(base_dir: Path) -> Path | None:
 
 def _skip(rel: str) -> bool:
     parts = rel.split("/")
-    return any(p in _SKIP_DIRS for p in parts[:-1]) or Path(rel).suffix in _SKIP_SUFFIXES
+    return any(p in _SKIP_DIRS or p.endswith(".egg-info") for p in parts[:-1]) or Path(rel).suffix in _SKIP_SUFFIXES
 
 
 def _digest(entries: dict[str, str]) -> str:
@@ -48,26 +49,39 @@ def _digest(entries: dict[str, str]) -> str:
     return h.hexdigest()[:16]
 
 
-def _worktree_entries(paths: list[Path], root: Path | None) -> dict[str, str]:
-    """Blob SHAs of files under `paths`. In a git repo only tracked files count."""
+def _worktree_entries(paths: list[Path], root: Path | None, exclude: list[Path]) -> dict[str, str]:
+    """Blob SHAs of files under `paths`.
+
+    In a git repo that is every tracked file plus untracked files git does not ignore,
+    so new code counts before it is added. A path git knows nothing about (outside the
+    repo, or ignored) is read from disk. Untracked files under `exclude` (this tool's
+    own outputs) never count.
+    """
+    paths = [p.resolve() for p in paths]
+    exclude = [x for x in (e.resolve() for e in exclude) if not any(_within(p, x) for p in paths)]
     entries: dict[str, str] = {}
-    if root is not None:
-        rels = [str(p.resolve().relative_to(root)) for p in paths if _within(p, root)]
-        outside = [p for p in paths if not _within(p, root)]
-        if rels:
-            listed = _git(root, "ls-files", "-z", "--", *rels) or ""
-            for rel in filter(None, listed.split("\0")):
-                f = root / rel
-                if f.is_file() and not _skip(rel):
-                    entries[rel] = git_blob_sha(f.read_bytes())
-        paths = outside
-    for p in paths:
-        p = p.resolve()
+
+    def excluded(f: Path) -> bool:
+        return any(_within(f, x) for x in exclude)
+
+    for i, p in enumerate(paths):
+        found = False
+        if root is not None and _within(p, root):
+            rel_path = str(p.relative_to(root))
+            for flags in (["--cached"], ["--others", "--exclude-standard"]):
+                listed = _git(root, "ls-files", "-z", *flags, "--", rel_path) or ""
+                for rel in filter(None, listed.split("\0")):
+                    f = root / rel
+                    if f.is_file() and not _skip(rel) and (flags == ["--cached"] or not excluded(f)):
+                        entries[rel] = git_blob_sha(f.read_bytes())
+                        found = True
+        if found:
+            continue
         files = [p] if p.is_file() else sorted(x for x in p.rglob("*") if x.is_file())
         for f in files:
             rel = f.relative_to(p.parent).as_posix()
-            if not _skip(rel):
-                entries[rel] = git_blob_sha(f.read_bytes())
+            if not _skip(rel) and not excluded(f):
+                entries[f"{i}:{rel}"] = git_blob_sha(f.read_bytes())
     return entries
 
 
@@ -95,13 +109,20 @@ def _within(p: Path, root: Path) -> bool:
         return False
 
 
-def code_version(paths: list[Path], base_dir: Path, ref: str | None = None) -> str:
+def code_version(paths: list[Path], base_dir: Path, ref: str | None = None, exclude: list[Path] | None = None) -> str:
     root = repo_root(base_dir)
     if ref is None:
-        return _digest(_worktree_entries(paths, root))
+        return _digest(_worktree_entries(paths, root, exclude or []))
     if root is None:
         raise ConfigError("--baseline-ref needs the project to be a git repository")
     return _digest(_ref_entries(paths, root, ref))
+
+
+def check_target_paths(paths: list[Path]) -> None:
+    """A mistyped path would silently never invalidate the cache."""
+    for p in paths:
+        if not (p.is_file() or (p.is_dir() and any(x.is_file() for x in p.rglob("*")))):
+            raise ConfigError(f"target_paths: no files at {p}")
 
 
 def _prompt_file(prompt_ref: str, base_dir: Path) -> Path | None:

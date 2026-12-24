@@ -7,6 +7,7 @@ from typing import Any
 import numpy as np
 
 from .config import BehaviorFlags, Price
+from .dataset import Example
 from .records import ArmRun, RunRecord
 from .usage import totals
 
@@ -43,6 +44,34 @@ def arm_cost(arm_runs: list[ArmRun], pricing: dict[str, Price], monthly_queries:
     }
 
 
+def _example_tokens(arm_runs: list[ArmRun], example_id: str, pricing: dict[str, Price]) -> dict[str, Any] | None:
+    """Mean tokens and cost per call for one example, over its repeats that reported usage."""
+    recs = [r for ar in arm_runs if (r := ar.records.get(example_id)) is not None and r.ok and r.usage]
+    if not recs:
+        return None
+    tokens = [totals(r.usage) for r in recs]
+    costs = [record_cost(r, pricing)[0] for r in recs]
+    return {"input": float(np.mean([t[0] for t in tokens])), "output": float(np.mean([t[1] for t in tokens])),
+            "usd": float(np.mean(costs)) if None not in costs else None, "calls": len(recs)}
+
+
+def tokens_per_example(examples: list[Example], base_runs: list[ArmRun], cand_runs: list[ArmRun],
+                       pricing: dict[str, Price]) -> list[dict[str, Any]]:
+    """Token usage of every example in both arms, largest change in total tokens first.
+
+    Examples with usage in only one arm come last; those with none are left out.
+    """
+    rows = []
+    for ex in examples:
+        base, cand = _example_tokens(base_runs, ex.id, pricing), _example_tokens(cand_runs, ex.id, pricing)
+        if base is None and cand is None:
+            continue
+        delta = (cand["input"] + cand["output"] - base["input"] - base["output"]) if base and cand else None
+        rows.append({"example_id": ex.id, "inputs": ex.inputs, "baseline": base, "candidate": cand,
+                     "total_delta": delta})
+    return sorted(rows, key=lambda r: (r["total_delta"] is None, -abs(r["total_delta"] or 0.0)))
+
+
 def arm_latency(arm_runs: list[ArmRun]) -> dict[str, Any]:
     lat = [r.latency_s for ar in arm_runs for r in ar.records.values() if r.ok and r.latency_s is not None]
     if not lat:
@@ -64,6 +93,12 @@ def compare_cost(base: dict, cand: dict, monthly_queries: int, flags: BehaviorFl
     if change is not None and change > flags.cost_increase_pct:
         raised.append({"name": "cost", "message": f"cost per query {change:+.0f}% (flag: {flags.cost_increase_pct:g}%)",
                        "plain": f"Each question costs {change:.0f}% more than today."})
+    if cand["per_query_usd"] is None and base["per_query_usd"] is not None and cand["calls"]:
+        # Typical for a newly released model: without this, an unknown cost would pass as an acceptable one.
+        why = (f"no price for {', '.join(cand['missing_pricing'])}" if cand["missing_pricing"]
+               else "the candidate reported no token usage")
+        raised.append({"name": "cost_unknown", "message": f"candidate cost is unknown ({why}), so it was not compared",
+                       "plain": "We could not work out what the proposed configuration costs."})
     return {"baseline": base, "candidate": cand, "change_pct": change, "monthly_delta_usd": monthly_delta,
             "monthly_queries": monthly_queries, "flags": raised}
 

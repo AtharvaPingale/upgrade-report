@@ -14,7 +14,7 @@ from .analysis import compare_metric, compare_slices, detect_kinds, notable_exam
 from .behavior import arm_behavior, compare_behavior, make_format_check, make_refusal_detector, pairwise_preference
 from .cache import Cache, run_key
 from .config import CANDIDATE_ARMS, ArmConfig, Config, load_pricing
-from .cost import arm_cost, arm_latency, compare_cost, compare_latency, eval_run_cost
+from .cost import arm_cost, arm_latency, compare_cost, compare_latency, eval_run_cost, tokens_per_example
 from .dataset import Dataset, load_dataset
 from .errors import ConfigError
 from .judge import Judge
@@ -25,7 +25,7 @@ from .runner import Runner, interleave
 from .scoring import Scorer, load_evaluators, scorer_key
 from .tracing import NullSink, make_sink
 from .verdict import EXIT_CODES, LABELS, decide, recommend
-from .versioning import code_version, prompt_hash
+from .versioning import check_target_paths, code_version, prompt_hash
 
 Log = Callable[[str], None]
 
@@ -106,7 +106,7 @@ def _estimate(plans: dict[str, _ArmPlan], pending: dict[str, list], cache: Cache
         new_outputs += calls
         for ar in plan.runs:
             scored = cache.load_scores(ar.key, score_key)
-            unscored_cached += sum(1 for eid in ar.cached_ids if eid not in scored)
+            unscored_cached += sum(1 for eid in ar.cached_ids if eid not in scored or scored[eid].get("_errors"))
         avg = cache.average_usage(plan.config.model)
         source = "cache" if avg else "config estimate"
         tin, tout = avg or (cfg.estimate.input_tokens_per_query, cfg.estimate.output_tokens_per_query)
@@ -158,7 +158,9 @@ def run(cfg: Config, opts: RunOptions | None = None) -> RunResult:
     if not callable(target):
         raise ConfigError(f"target {cfg.target!r} is not callable")
     paths = [cfg.resolve(p) for p in cfg.target_paths] if cfg.target_paths else module_source_paths(cfg.target, base)
-    current_tv = code_version(paths, base)
+    check_target_paths(paths)
+    out_root = opts.out_dir or (base / "reports")
+    current_tv = code_version(paths, base, exclude=[out_root])
 
     judge = Judge.from_config(cfg.judge, base)
     evaluators = load_evaluators(cfg.evaluators, base)
@@ -295,6 +297,7 @@ def run(cfg: Config, opts: RunOptions | None = None) -> RunResult:
             "behavior": behavior,
             "cost": cost,
             "latency": latency,
+            "tokens_per_example": tokens_per_example(dataset.examples, base_runs, cand_runs, pricing),
             "pairwise": pairwise,
             "examples": notable_examples(dataset.examples, metrics, base_mats, cand_mats, base_runs, cand_runs,
                                          cfg.report.max_examples, cfg.slice_by),
@@ -311,7 +314,6 @@ def run(cfg: Config, opts: RunOptions | None = None) -> RunResult:
 
     report = _build_report(cfg, dataset, plans, comparisons, best, judge, eval_cost, caveats, opts)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out_root = opts.out_dir or (base / "reports")
     report_dir = out_root / (f"aa-{stamp}" if opts.aa else stamp)
     formats = opts.formats or cfg.report.formats
     paths = write_outputs(report, report_dir, formats, redact_inputs=cfg.report.redact_inputs)
@@ -387,6 +389,14 @@ def _general_caveats(cfg: Config, dataset: Dataset, plans: dict[str, _ArmPlan], 
         total = sum(len(ar.records) for ar in plan.runs)
         if errors:
             out.append(f"{name}: {errors} of {total} target calls failed and were left out of the metrics.")
+    base_runs = plans["baseline"].runs
+    for c in comparisons:
+        cand_runs = plans[c["arm"]].runs
+        cached = [sum(len(ar.cached_ids) for ar in runs) for runs in (base_runs, cand_runs)]
+        if cand_runs is not base_runs and any(cached):
+            out.append(f"Latency ({c['arm']}): {cached[0]} baseline and {cached[1]} candidate calls came from the "
+                       "cache and may have been measured at a different time, so provider slowdowns can skew the "
+                       "comparison.")
     evaluator_errors: dict[str, list[str]] = {}
     for per_run in scores.values():
         for per_example in per_run.values():
@@ -444,6 +454,7 @@ def _build_report(cfg: Config, dataset: Dataset, plans: dict[str, _ArmPlan], com
         "judge": {**cfg.judge.describe(), **judge.usage()},
         "repeats": cfg.repeats,
         "decision": cfg.decision.model_dump(mode="json"),
+        "max_examples": cfg.report.max_examples,
         "behavior_flags": cfg.behavior_flags.model_dump(mode="json"),
         "metric_descriptions": _metric_descriptions(cfg),
         "arms": arms,

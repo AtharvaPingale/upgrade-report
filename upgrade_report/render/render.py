@@ -19,6 +19,7 @@ MINUS = "−"
 STATUS_ICONS = {
     "fail": "❌",
     "regressed": "⚠️",
+    "inconclusive": "❔",
     "within_noise": "≈",
     "improved": "✅",
     "pass": "✅",
@@ -27,6 +28,7 @@ STATUS_ICONS = {
 STATUS_TEXT = {
     "fail": "fail",
     "regressed": "worse, not blocking",
+    "inconclusive": "inconclusive",
     "within_noise": "within noise",
     "improved": "improved",
     "pass": "pass",
@@ -35,6 +37,7 @@ STATUS_TEXT = {
 CLIENT_STATUS_TEXT = {
     "fail": "Worse",
     "regressed": "Slightly worse, within tolerance",
+    "inconclusive": "Possibly worse, not certain",
     "within_noise": "No real change",
     "improved": "Better",
     "pass": "No meaningful drop",

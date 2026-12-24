@@ -5,7 +5,6 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
@@ -18,6 +17,7 @@ from .errors import JudgeDriftError
 from .judge import Judge, parse_json_reply
 from .judges import question_text, reference_text
 from .loader import load_object
+from .pool import run_all
 from .records import ArmRun, RunRecord
 from .stats import paired_bootstrap_ci
 
@@ -118,13 +118,14 @@ def compare_behavior(base: dict, cand: dict, flags: BehaviorFlags) -> dict[str, 
          lambda v: f"The proposed configuration declines to answer {'more' if v > 0 else 'less'} often "
                    f"({abs(v):.1f} percentage points)."),
         ("format_failures", changes["format_failure_pts"], flags.format_failure_change_pts, "format failure rate",
-         " pts", lambda v: f"{'More' if v > 0 else 'Fewer'} answers break the expected format "
-                           f"({abs(v):.1f} percentage points)."),
+         " pts", lambda v: f"More answers break the expected format ({v:.1f} percentage points)."),
         ("errors", changes["error_rate_pts"], flags.error_rate_change_pts, "target error rate", " pts",
-         lambda v: f"{'More' if v > 0 else 'Fewer'} requests fail outright ({abs(v):.1f} percentage points)."),
+         lambda v: f"More requests fail outright ({v:.1f} percentage points)."),
     ]
+    # Fewer failures are an improvement, never a caveat. Length and refusals can be wrong in either direction.
+    increase_only = {"format_failures", "errors"}
     for name, value, limit, label, unit, plain in checks:
-        if value is not None and abs(value) > limit:
+        if value is not None and (value if name in increase_only else abs(value)) > limit:
             raised.append({"name": name, "message": f"{label} {value:+.0f}{unit} (flag: {limit:g}{unit})",
                            "plain": plain(value)})
     return {"baseline": base, "candidate": cand, "changes": changes, "flags": raised}
@@ -191,8 +192,7 @@ def pairwise_preference(examples: list[Example], base_runs: list[ArmRun], cand_r
         cache.set("pairwise", key, {"score": score})
         return score
 
-    with ThreadPoolExecutor(max_workers=concurrency) as pool:
-        scores = list(pool.map(judge_one, sample))
+    scores = run_all(judge_one, sample, concurrency)
     valid = np.array([s for s in scores if s is not None])
     if len(valid) == 0:
         return {"n": 0, "errors": len(scores), "error": "judge produced no usable comparisons"}

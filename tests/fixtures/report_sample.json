@@ -30,6 +30,7 @@
     "bootstrap_resamples": 2000,
     "seed": 20240601
   },
+  "max_examples": 3,
   "behavior_flags": {
     "length_change_pct": 25.0,
     "refusal_rate_change_pts": 3.0,
@@ -47,11 +48,11 @@
       "model": "fake-good-a",
       "prompt": "prompts/answer@v1",
       "prompt_hash": "7e76538bbb6f9aec",
-      "target_version": "157d0c0ec53475bc",
+      "target_version": "f6722b597a2bcabe",
       "runs": [
         {
           "repeat": 0,
-          "run_key": "e0be56d901dcefd0e9dea7b8",
+          "run_key": "5bbf5b925924279fdec26374",
           "cached": 0,
           "executed": 80,
           "errors": 0,
@@ -60,7 +61,7 @@
         },
         {
           "repeat": 1,
-          "run_key": "0abc58671c746e1b79f9ed74",
+          "run_key": "4d276a738c2e23a22e939d11",
           "cached": 0,
           "executed": 80,
           "errors": 0,
@@ -69,7 +70,7 @@
         },
         {
           "repeat": 2,
-          "run_key": "32abc61c0494e3396650985e",
+          "run_key": "c34a970bc56c41ef06fbcf12",
           "cached": 0,
           "executed": 80,
           "errors": 0,
@@ -82,11 +83,11 @@
       "model": "fake-verbose",
       "prompt": "prompts/answer@v1",
       "prompt_hash": "7e76538bbb6f9aec",
-      "target_version": "157d0c0ec53475bc",
+      "target_version": "f6722b597a2bcabe",
       "runs": [
         {
           "repeat": 0,
-          "run_key": "f4297bc2e8db5604ad8c0b4d",
+          "run_key": "c08371b0ff5d8b9dd4bcc821",
           "cached": 0,
           "executed": 80,
           "errors": 0,
@@ -95,7 +96,7 @@
         },
         {
           "repeat": 1,
-          "run_key": "e3b54eba96be53cb13be7190",
+          "run_key": "fb5563f78dcadd26c3a0f4ef",
           "cached": 0,
           "executed": 80,
           "errors": 0,
@@ -104,7 +105,7 @@
         },
         {
           "repeat": 2,
-          "run_key": "7a3ddf5f27f7bb85c9451156",
+          "run_key": "3c865ff4da14ac428ae41f9e",
           "cached": 0,
           "executed": 80,
           "errors": 0,
@@ -117,11 +118,11 @@
       "model": "fake-good-b",
       "prompt": "prompts/answer@v2",
       "prompt_hash": "a9344673f453c8c5",
-      "target_version": "157d0c0ec53475bc",
+      "target_version": "f6722b597a2bcabe",
       "runs": [
         {
           "repeat": 0,
-          "run_key": "34cbb8d8937b8be5982cf781",
+          "run_key": "a293c6211db0a594927f41b0",
           "cached": 0,
           "executed": 80,
           "errors": 0,
@@ -130,7 +131,7 @@
         },
         {
           "repeat": 1,
-          "run_key": "5ef08a8fc6daa22c7493d11f",
+          "run_key": "dac1553878ffd0669a511d20",
           "cached": 0,
           "executed": 80,
           "errors": 0,
@@ -139,7 +140,7 @@
         },
         {
           "repeat": 2,
-          "run_key": "110c9f97e99b242c5ee74bfe",
+          "run_key": "1c81c10563ef7aab1140542c",
           "cached": 0,
           "executed": 80,
           "errors": 0,
@@ -1165,6 +1166,1688 @@
         "p95_change_pct": -23.5,
         "flags": []
       },
+      "tokens_per_example": [
+        {
+          "example_id": "q0-0010",
+          "inputs": {
+            "question": "What is the value for item 10?",
+            "qid": "q0-0010",
+            "truth": "value-10"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 173.66666666666666,
+            "usd": 0.004736666666666667,
+            "calls": 3
+          },
+          "total_delta": 168.66666666666674
+        },
+        {
+          "example_id": "q0-0023",
+          "inputs": {
+            "question": "What is the value for item 23?",
+            "qid": "q0-0023",
+            "truth": "value-23"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 173.66666666666666,
+            "usd": 0.004736666666666667,
+            "calls": 3
+          },
+          "total_delta": 168.66666666666674
+        },
+        {
+          "example_id": "q0-0032",
+          "inputs": {
+            "question": "What is the value for item 32?",
+            "qid": "q0-0032",
+            "truth": "value-32"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 173.66666666666666,
+            "usd": 0.004736666666666667,
+            "calls": 3
+          },
+          "total_delta": 168.66666666666674
+        },
+        {
+          "example_id": "q0-0054",
+          "inputs": {
+            "question": "What is the value for item 54?",
+            "qid": "q0-0054",
+            "truth": "value-54"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 173.66666666666666,
+            "usd": 0.004736666666666667,
+            "calls": 3
+          },
+          "total_delta": 168.66666666666674
+        },
+        {
+          "example_id": "q0-0042",
+          "inputs": {
+            "question": "What is the value for item 42?",
+            "qid": "q0-0042",
+            "truth": "value-42"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 173.66666666666666,
+            "usd": 0.004736666666666667,
+            "calls": 3
+          },
+          "total_delta": 167.3333333333334
+        },
+        {
+          "example_id": "q0-0013",
+          "inputs": {
+            "question": "What is the value for item 13?",
+            "qid": "q0-0013",
+            "truth": "value-13"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 167.33333333333326
+        },
+        {
+          "example_id": "q0-0025",
+          "inputs": {
+            "question": "What is the value for item 25?",
+            "qid": "q0-0025",
+            "truth": "value-25"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 167.33333333333326
+        },
+        {
+          "example_id": "q0-0030",
+          "inputs": {
+            "question": "What is the value for item 30?",
+            "qid": "q0-0030",
+            "truth": "value-30"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 167.33333333333326
+        },
+        {
+          "example_id": "q0-0031",
+          "inputs": {
+            "question": "What is the value for item 31?",
+            "qid": "q0-0031",
+            "truth": "value-31"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 167.33333333333326
+        },
+        {
+          "example_id": "q0-0034",
+          "inputs": {
+            "question": "What is the value for item 34?",
+            "qid": "q0-0034",
+            "truth": "value-34"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 167.33333333333326
+        },
+        {
+          "example_id": "q0-0036",
+          "inputs": {
+            "question": "What is the value for item 36?",
+            "qid": "q0-0036",
+            "truth": "value-36"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 167.33333333333326
+        },
+        {
+          "example_id": "q0-0040",
+          "inputs": {
+            "question": "What is the value for item 40?",
+            "qid": "q0-0040",
+            "truth": "value-40"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 167.33333333333326
+        },
+        {
+          "example_id": "q0-0050",
+          "inputs": {
+            "question": "What is the value for item 50?",
+            "qid": "q0-0050",
+            "truth": "value-50"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 167.33333333333326
+        },
+        {
+          "example_id": "q0-0063",
+          "inputs": {
+            "question": "What is the value for item 63?",
+            "qid": "q0-0063",
+            "truth": "value-63"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 167.33333333333326
+        },
+        {
+          "example_id": "q0-0065",
+          "inputs": {
+            "question": "What is the value for item 65?",
+            "qid": "q0-0065",
+            "truth": "value-65"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 167.33333333333326
+        },
+        {
+          "example_id": "q0-0074",
+          "inputs": {
+            "question": "What is the value for item 74?",
+            "qid": "q0-0074",
+            "truth": "value-74"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 167.33333333333326
+        },
+        {
+          "example_id": "q0-0075",
+          "inputs": {
+            "question": "What is the value for item 75?",
+            "qid": "q0-0075",
+            "truth": "value-75"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 173.66666666666666,
+            "usd": 0.004736666666666667,
+            "calls": 3
+          },
+          "total_delta": 166.00000000000009
+        },
+        {
+          "example_id": "q0-0011",
+          "inputs": {
+            "question": "What is the value for item 11?",
+            "qid": "q0-0011",
+            "truth": "value-11"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0012",
+          "inputs": {
+            "question": "What is the value for item 12?",
+            "qid": "q0-0012",
+            "truth": "value-12"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0016",
+          "inputs": {
+            "question": "What is the value for item 16?",
+            "qid": "q0-0016",
+            "truth": "value-16"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0018",
+          "inputs": {
+            "question": "What is the value for item 18?",
+            "qid": "q0-0018",
+            "truth": "value-18"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0021",
+          "inputs": {
+            "question": "What is the value for item 21?",
+            "qid": "q0-0021",
+            "truth": "value-21"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0022",
+          "inputs": {
+            "question": "What is the value for item 22?",
+            "qid": "q0-0022",
+            "truth": "value-22"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0026",
+          "inputs": {
+            "question": "What is the value for item 26?",
+            "qid": "q0-0026",
+            "truth": "value-26"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0028",
+          "inputs": {
+            "question": "What is the value for item 28?",
+            "qid": "q0-0028",
+            "truth": "value-28"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0029",
+          "inputs": {
+            "question": "What is the value for item 29?",
+            "qid": "q0-0029",
+            "truth": "value-29"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0033",
+          "inputs": {
+            "question": "What is the value for item 33?",
+            "qid": "q0-0033",
+            "truth": "value-33"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0037",
+          "inputs": {
+            "question": "What is the value for item 37?",
+            "qid": "q0-0037",
+            "truth": "value-37"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0043",
+          "inputs": {
+            "question": "What is the value for item 43?",
+            "qid": "q0-0043",
+            "truth": "value-43"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0044",
+          "inputs": {
+            "question": "What is the value for item 44?",
+            "qid": "q0-0044",
+            "truth": "value-44"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0045",
+          "inputs": {
+            "question": "What is the value for item 45?",
+            "qid": "q0-0045",
+            "truth": "value-45"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0047",
+          "inputs": {
+            "question": "What is the value for item 47?",
+            "qid": "q0-0047",
+            "truth": "value-47"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0048",
+          "inputs": {
+            "question": "What is the value for item 48?",
+            "qid": "q0-0048",
+            "truth": "value-48"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0053",
+          "inputs": {
+            "question": "What is the value for item 53?",
+            "qid": "q0-0053",
+            "truth": "value-53"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0055",
+          "inputs": {
+            "question": "What is the value for item 55?",
+            "qid": "q0-0055",
+            "truth": "value-55"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0056",
+          "inputs": {
+            "question": "What is the value for item 56?",
+            "qid": "q0-0056",
+            "truth": "value-56"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0057",
+          "inputs": {
+            "question": "What is the value for item 57?",
+            "qid": "q0-0057",
+            "truth": "value-57"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0059",
+          "inputs": {
+            "question": "What is the value for item 59?",
+            "qid": "q0-0059",
+            "truth": "value-59"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0060",
+          "inputs": {
+            "question": "What is the value for item 60?",
+            "qid": "q0-0060",
+            "truth": "value-60"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0061",
+          "inputs": {
+            "question": "What is the value for item 61?",
+            "qid": "q0-0061",
+            "truth": "value-61"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0062",
+          "inputs": {
+            "question": "What is the value for item 62?",
+            "qid": "q0-0062",
+            "truth": "value-62"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0066",
+          "inputs": {
+            "question": "What is the value for item 66?",
+            "qid": "q0-0066",
+            "truth": "value-66"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0067",
+          "inputs": {
+            "question": "What is the value for item 67?",
+            "qid": "q0-0067",
+            "truth": "value-67"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0069",
+          "inputs": {
+            "question": "What is the value for item 69?",
+            "qid": "q0-0069",
+            "truth": "value-69"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0070",
+          "inputs": {
+            "question": "What is the value for item 70?",
+            "qid": "q0-0070",
+            "truth": "value-70"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0071",
+          "inputs": {
+            "question": "What is the value for item 71?",
+            "qid": "q0-0071",
+            "truth": "value-71"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0076",
+          "inputs": {
+            "question": "What is the value for item 76?",
+            "qid": "q0-0076",
+            "truth": "value-76"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0079",
+          "inputs": {
+            "question": "What is the value for item 79?",
+            "qid": "q0-0079",
+            "truth": "value-79"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 166.0
+        },
+        {
+          "example_id": "q0-0014",
+          "inputs": {
+            "question": "What is the value for item 14?",
+            "qid": "q0-0014",
+            "truth": "value-14"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 165.99999999999991
+        },
+        {
+          "example_id": "q0-0017",
+          "inputs": {
+            "question": "What is the value for item 17?",
+            "qid": "q0-0017",
+            "truth": "value-17"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 165.99999999999991
+        },
+        {
+          "example_id": "q0-0024",
+          "inputs": {
+            "question": "What is the value for item 24?",
+            "qid": "q0-0024",
+            "truth": "value-24"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 165.99999999999991
+        },
+        {
+          "example_id": "q0-0035",
+          "inputs": {
+            "question": "What is the value for item 35?",
+            "qid": "q0-0035",
+            "truth": "value-35"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 165.99999999999991
+        },
+        {
+          "example_id": "q0-0038",
+          "inputs": {
+            "question": "What is the value for item 38?",
+            "qid": "q0-0038",
+            "truth": "value-38"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 165.99999999999991
+        },
+        {
+          "example_id": "q0-0046",
+          "inputs": {
+            "question": "What is the value for item 46?",
+            "qid": "q0-0046",
+            "truth": "value-46"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 165.99999999999991
+        },
+        {
+          "example_id": "q0-0072",
+          "inputs": {
+            "question": "What is the value for item 72?",
+            "qid": "q0-0072",
+            "truth": "value-72"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 165.99999999999991
+        },
+        {
+          "example_id": "q0-0002",
+          "inputs": {
+            "question": "What is the value for item 2?",
+            "qid": "q0-0002",
+            "truth": "value-2"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.66666666666666,
+            "usd": 0.004716666666666667,
+            "calls": 3
+          },
+          "total_delta": 165.3333333333334
+        },
+        {
+          "example_id": "q0-0001",
+          "inputs": {
+            "question": "What is the value for item 1?",
+            "qid": "q0-0001",
+            "truth": "value-1"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 170.0,
+            "usd": 0.004699999999999999,
+            "calls": 3
+          },
+          "total_delta": 165.0
+        },
+        {
+          "example_id": "q0-0004",
+          "inputs": {
+            "question": "What is the value for item 4?",
+            "qid": "q0-0004",
+            "truth": "value-4"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 170.0,
+            "usd": 0.004699999999999999,
+            "calls": 3
+          },
+          "total_delta": 165.0
+        },
+        {
+          "example_id": "q0-0008",
+          "inputs": {
+            "question": "What is the value for item 8?",
+            "qid": "q0-0008",
+            "truth": "value-8"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 170.0,
+            "usd": 0.004699999999999999,
+            "calls": 3
+          },
+          "total_delta": 165.0
+        },
+        {
+          "example_id": "q0-0015",
+          "inputs": {
+            "question": "What is the value for item 15?",
+            "qid": "q0-0015",
+            "truth": "value-15"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 164.66666666666666
+        },
+        {
+          "example_id": "q0-0019",
+          "inputs": {
+            "question": "What is the value for item 19?",
+            "qid": "q0-0019",
+            "truth": "value-19"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 164.66666666666666
+        },
+        {
+          "example_id": "q0-0020",
+          "inputs": {
+            "question": "What is the value for item 20?",
+            "qid": "q0-0020",
+            "truth": "value-20"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 164.66666666666666
+        },
+        {
+          "example_id": "q0-0027",
+          "inputs": {
+            "question": "What is the value for item 27?",
+            "qid": "q0-0027",
+            "truth": "value-27"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 164.66666666666666
+        },
+        {
+          "example_id": "q0-0041",
+          "inputs": {
+            "question": "What is the value for item 41?",
+            "qid": "q0-0041",
+            "truth": "value-41"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 164.66666666666666
+        },
+        {
+          "example_id": "q0-0051",
+          "inputs": {
+            "question": "What is the value for item 51?",
+            "qid": "q0-0051",
+            "truth": "value-51"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 164.66666666666666
+        },
+        {
+          "example_id": "q0-0052",
+          "inputs": {
+            "question": "What is the value for item 52?",
+            "qid": "q0-0052",
+            "truth": "value-52"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 164.66666666666666
+        },
+        {
+          "example_id": "q0-0058",
+          "inputs": {
+            "question": "What is the value for item 58?",
+            "qid": "q0-0058",
+            "truth": "value-58"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 164.66666666666666
+        },
+        {
+          "example_id": "q0-0064",
+          "inputs": {
+            "question": "What is the value for item 64?",
+            "qid": "q0-0064",
+            "truth": "value-64"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 164.66666666666666
+        },
+        {
+          "example_id": "q0-0068",
+          "inputs": {
+            "question": "What is the value for item 68?",
+            "qid": "q0-0068",
+            "truth": "value-68"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 164.66666666666666
+        },
+        {
+          "example_id": "q0-0078",
+          "inputs": {
+            "question": "What is the value for item 78?",
+            "qid": "q0-0078",
+            "truth": "value-78"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 164.66666666666666
+        },
+        {
+          "example_id": "q0-0077",
+          "inputs": {
+            "question": "What is the value for item 77?",
+            "qid": "q0-0077",
+            "truth": "value-77"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 172.33333333333334,
+            "usd": 0.004723333333333333,
+            "calls": 3
+          },
+          "total_delta": 164.6666666666666
+        },
+        {
+          "example_id": "q0-0000",
+          "inputs": {
+            "question": "What is the value for item 0?",
+            "qid": "q0-0000",
+            "truth": "value-0"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 170.0,
+            "usd": 0.004699999999999999,
+            "calls": 3
+          },
+          "total_delta": 163.66666666666666
+        },
+        {
+          "example_id": "q0-0003",
+          "inputs": {
+            "question": "What is the value for item 3?",
+            "qid": "q0-0003",
+            "truth": "value-3"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 170.0,
+            "usd": 0.004699999999999999,
+            "calls": 3
+          },
+          "total_delta": 163.66666666666666
+        },
+        {
+          "example_id": "q0-0005",
+          "inputs": {
+            "question": "What is the value for item 5?",
+            "qid": "q0-0005",
+            "truth": "value-5"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 170.0,
+            "usd": 0.004699999999999999,
+            "calls": 3
+          },
+          "total_delta": 163.66666666666666
+        },
+        {
+          "example_id": "q0-0006",
+          "inputs": {
+            "question": "What is the value for item 6?",
+            "qid": "q0-0006",
+            "truth": "value-6"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 170.0,
+            "usd": 0.004699999999999999,
+            "calls": 3
+          },
+          "total_delta": 163.66666666666666
+        },
+        {
+          "example_id": "q0-0039",
+          "inputs": {
+            "question": "What is the value for item 39?",
+            "qid": "q0-0039",
+            "truth": "value-39"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 163.33333333333334
+        },
+        {
+          "example_id": "q0-0049",
+          "inputs": {
+            "question": "What is the value for item 49?",
+            "qid": "q0-0049",
+            "truth": "value-49"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 163.33333333333334
+        },
+        {
+          "example_id": "q0-0073",
+          "inputs": {
+            "question": "What is the value for item 73?",
+            "qid": "q0-0073",
+            "truth": "value-73"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 171.0,
+            "usd": 0.00471,
+            "calls": 3
+          },
+          "total_delta": 163.33333333333334
+        },
+        {
+          "example_id": "q0-0007",
+          "inputs": {
+            "question": "What is the value for item 7?",
+            "qid": "q0-0007",
+            "truth": "value-7"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 170.0,
+            "usd": 0.004699999999999999,
+            "calls": 3
+          },
+          "total_delta": 162.33333333333334
+        },
+        {
+          "example_id": "q0-0009",
+          "inputs": {
+            "question": "What is the value for item 9?",
+            "qid": "q0-0009",
+            "truth": "value-9"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 170.0,
+            "usd": 0.004699999999999999,
+            "calls": 3
+          },
+          "total_delta": 162.33333333333334
+        }
+      ],
       "pairwise": {
         "n": 20,
         "candidate_wins": 6,
@@ -1761,6 +3444,1688 @@
         "p95_change_pct": -23.5,
         "flags": []
       },
+      "tokens_per_example": [
+        {
+          "example_id": "q0-0013",
+          "inputs": {
+            "question": "What is the value for item 13?",
+            "qid": "q0-0013",
+            "truth": "value-13"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 9.0,
+            "usd": 0.0030899999999999994,
+            "calls": 3
+          },
+          "total_delta": 4.0
+        },
+        {
+          "example_id": "q0-0012",
+          "inputs": {
+            "question": "What is the value for item 12?",
+            "qid": "q0-0012",
+            "truth": "value-12"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.0030766666666666664,
+            "calls": 3
+          },
+          "total_delta": 2.6666666666667425
+        },
+        {
+          "example_id": "q0-0021",
+          "inputs": {
+            "question": "What is the value for item 21?",
+            "qid": "q0-0021",
+            "truth": "value-21"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.0030766666666666664,
+            "calls": 3
+          },
+          "total_delta": 2.6666666666667425
+        },
+        {
+          "example_id": "q0-0023",
+          "inputs": {
+            "question": "What is the value for item 23?",
+            "qid": "q0-0023",
+            "truth": "value-23"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.0030766666666666664,
+            "calls": 3
+          },
+          "total_delta": 2.6666666666667425
+        },
+        {
+          "example_id": "q0-0043",
+          "inputs": {
+            "question": "What is the value for item 43?",
+            "qid": "q0-0043",
+            "truth": "value-43"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.0030766666666666664,
+            "calls": 3
+          },
+          "total_delta": 2.6666666666667425
+        },
+        {
+          "example_id": "q0-0048",
+          "inputs": {
+            "question": "What is the value for item 48?",
+            "qid": "q0-0048",
+            "truth": "value-48"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.0030766666666666664,
+            "calls": 3
+          },
+          "total_delta": 2.6666666666667425
+        },
+        {
+          "example_id": "q0-0007",
+          "inputs": {
+            "question": "What is the value for item 7?",
+            "qid": "q0-0007",
+            "truth": "value-7"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -2.666666666666667
+        },
+        {
+          "example_id": "q0-0009",
+          "inputs": {
+            "question": "What is the value for item 9?",
+            "qid": "q0-0009",
+            "truth": "value-9"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -2.666666666666667
+        },
+        {
+          "example_id": "q0-0039",
+          "inputs": {
+            "question": "What is the value for item 39?",
+            "qid": "q0-0039",
+            "truth": "value-39"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -2.666666666666667
+        },
+        {
+          "example_id": "q0-0073",
+          "inputs": {
+            "question": "What is the value for item 73?",
+            "qid": "q0-0073",
+            "truth": "value-73"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -2.666666666666667
+        },
+        {
+          "example_id": "q0-0075",
+          "inputs": {
+            "question": "What is the value for item 75?",
+            "qid": "q0-0075",
+            "truth": "value-75"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -2.666666666666667
+        },
+        {
+          "example_id": "q0-0006",
+          "inputs": {
+            "question": "What is the value for item 6?",
+            "qid": "q0-0006",
+            "truth": "value-6"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.0030766666666666664,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333334094
+        },
+        {
+          "example_id": "q0-0077",
+          "inputs": {
+            "question": "What is the value for item 77?",
+            "qid": "q0-0077",
+            "truth": "value-77"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003063333333333333,
+            "calls": 3
+          },
+          "total_delta": -1.3333333333334094
+        },
+        {
+          "example_id": "q0-0002",
+          "inputs": {
+            "question": "What is the value for item 2?",
+            "qid": "q0-0002",
+            "truth": "value-2"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0017",
+          "inputs": {
+            "question": "What is the value for item 17?",
+            "qid": "q0-0017",
+            "truth": "value-17"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0019",
+          "inputs": {
+            "question": "What is the value for item 19?",
+            "qid": "q0-0019",
+            "truth": "value-19"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0020",
+          "inputs": {
+            "question": "What is the value for item 20?",
+            "qid": "q0-0020",
+            "truth": "value-20"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0027",
+          "inputs": {
+            "question": "What is the value for item 27?",
+            "qid": "q0-0027",
+            "truth": "value-27"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0035",
+          "inputs": {
+            "question": "What is the value for item 35?",
+            "qid": "q0-0035",
+            "truth": "value-35"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0038",
+          "inputs": {
+            "question": "What is the value for item 38?",
+            "qid": "q0-0038",
+            "truth": "value-38"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0041",
+          "inputs": {
+            "question": "What is the value for item 41?",
+            "qid": "q0-0041",
+            "truth": "value-41"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0042",
+          "inputs": {
+            "question": "What is the value for item 42?",
+            "qid": "q0-0042",
+            "truth": "value-42"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0046",
+          "inputs": {
+            "question": "What is the value for item 46?",
+            "qid": "q0-0046",
+            "truth": "value-46"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0051",
+          "inputs": {
+            "question": "What is the value for item 51?",
+            "qid": "q0-0051",
+            "truth": "value-51"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0052",
+          "inputs": {
+            "question": "What is the value for item 52?",
+            "qid": "q0-0052",
+            "truth": "value-52"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0058",
+          "inputs": {
+            "question": "What is the value for item 58?",
+            "qid": "q0-0058",
+            "truth": "value-58"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0064",
+          "inputs": {
+            "question": "What is the value for item 64?",
+            "qid": "q0-0064",
+            "truth": "value-64"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0072",
+          "inputs": {
+            "question": "What is the value for item 72?",
+            "qid": "q0-0072",
+            "truth": "value-72"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": -1.333333333333333
+        },
+        {
+          "example_id": "q0-0001",
+          "inputs": {
+            "question": "What is the value for item 1?",
+            "qid": "q0-0001",
+            "truth": "value-1"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003063333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0026",
+          "inputs": {
+            "question": "What is the value for item 26?",
+            "qid": "q0-0026",
+            "truth": "value-26"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003063333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0029",
+          "inputs": {
+            "question": "What is the value for item 29?",
+            "qid": "q0-0029",
+            "truth": "value-29"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003063333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0030",
+          "inputs": {
+            "question": "What is the value for item 30?",
+            "qid": "q0-0030",
+            "truth": "value-30"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003063333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0032",
+          "inputs": {
+            "question": "What is the value for item 32?",
+            "qid": "q0-0032",
+            "truth": "value-32"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0034",
+          "inputs": {
+            "question": "What is the value for item 34?",
+            "qid": "q0-0034",
+            "truth": "value-34"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0045",
+          "inputs": {
+            "question": "What is the value for item 45?",
+            "qid": "q0-0045",
+            "truth": "value-45"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0050",
+          "inputs": {
+            "question": "What is the value for item 50?",
+            "qid": "q0-0050",
+            "truth": "value-50"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0053",
+          "inputs": {
+            "question": "What is the value for item 53?",
+            "qid": "q0-0053",
+            "truth": "value-53"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0054",
+          "inputs": {
+            "question": "What is the value for item 54?",
+            "qid": "q0-0054",
+            "truth": "value-54"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0056",
+          "inputs": {
+            "question": "What is the value for item 56?",
+            "qid": "q0-0056",
+            "truth": "value-56"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003063333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0059",
+          "inputs": {
+            "question": "What is the value for item 59?",
+            "qid": "q0-0059",
+            "truth": "value-59"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003063333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0062",
+          "inputs": {
+            "question": "What is the value for item 62?",
+            "qid": "q0-0062",
+            "truth": "value-62"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0070",
+          "inputs": {
+            "question": "What is the value for item 70?",
+            "qid": "q0-0070",
+            "truth": "value-70"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0071",
+          "inputs": {
+            "question": "What is the value for item 71?",
+            "qid": "q0-0071",
+            "truth": "value-71"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003063333333333333,
+            "calls": 3
+          },
+          "total_delta": 1.3333333333332575
+        },
+        {
+          "example_id": "q0-0000",
+          "inputs": {
+            "question": "What is the value for item 0?",
+            "qid": "q0-0000",
+            "truth": "value-0"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": -7.549516567451064e-14
+        },
+        {
+          "example_id": "q0-0003",
+          "inputs": {
+            "question": "What is the value for item 3?",
+            "qid": "q0-0003",
+            "truth": "value-3"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": -7.549516567451064e-14
+        },
+        {
+          "example_id": "q0-0005",
+          "inputs": {
+            "question": "What is the value for item 5?",
+            "qid": "q0-0005",
+            "truth": "value-5"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": -7.549516567451064e-14
+        },
+        {
+          "example_id": "q0-0014",
+          "inputs": {
+            "question": "What is the value for item 14?",
+            "qid": "q0-0014",
+            "truth": "value-14"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003063333333333333,
+            "calls": 3
+          },
+          "total_delta": -7.549516567451064e-14
+        },
+        {
+          "example_id": "q0-0015",
+          "inputs": {
+            "question": "What is the value for item 15?",
+            "qid": "q0-0015",
+            "truth": "value-15"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": -7.549516567451064e-14
+        },
+        {
+          "example_id": "q0-0024",
+          "inputs": {
+            "question": "What is the value for item 24?",
+            "qid": "q0-0024",
+            "truth": "value-24"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": -7.549516567451064e-14
+        },
+        {
+          "example_id": "q0-0049",
+          "inputs": {
+            "question": "What is the value for item 49?",
+            "qid": "q0-0049",
+            "truth": "value-49"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.003715,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 7.666666666666667,
+            "usd": 0.0030766666666666664,
+            "calls": 3
+          },
+          "total_delta": 7.549516567451064e-14
+        },
+        {
+          "example_id": "q0-0068",
+          "inputs": {
+            "question": "What is the value for item 68?",
+            "qid": "q0-0068",
+            "truth": "value-68"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.0030633333333333333,
+            "calls": 3
+          },
+          "total_delta": -7.549516567451064e-14
+        },
+        {
+          "example_id": "q0-0078",
+          "inputs": {
+            "question": "What is the value for item 78?",
+            "qid": "q0-0078",
+            "truth": "value-78"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003695,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 6.333333333333333,
+            "usd": 0.003063333333333333,
+            "calls": 3
+          },
+          "total_delta": -7.549516567451064e-14
+        },
+        {
+          "example_id": "q0-0004",
+          "inputs": {
+            "question": "What is the value for item 4?",
+            "qid": "q0-0004",
+            "truth": "value-4"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0008",
+          "inputs": {
+            "question": "What is the value for item 8?",
+            "qid": "q0-0008",
+            "truth": "value-8"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0010",
+          "inputs": {
+            "question": "What is the value for item 10?",
+            "qid": "q0-0010",
+            "truth": "value-10"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0011",
+          "inputs": {
+            "question": "What is the value for item 11?",
+            "qid": "q0-0011",
+            "truth": "value-11"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0016",
+          "inputs": {
+            "question": "What is the value for item 16?",
+            "qid": "q0-0016",
+            "truth": "value-16"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0018",
+          "inputs": {
+            "question": "What is the value for item 18?",
+            "qid": "q0-0018",
+            "truth": "value-18"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0022",
+          "inputs": {
+            "question": "What is the value for item 22?",
+            "qid": "q0-0022",
+            "truth": "value-22"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0025",
+          "inputs": {
+            "question": "What is the value for item 25?",
+            "qid": "q0-0025",
+            "truth": "value-25"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0028",
+          "inputs": {
+            "question": "What is the value for item 28?",
+            "qid": "q0-0028",
+            "truth": "value-28"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0031",
+          "inputs": {
+            "question": "What is the value for item 31?",
+            "qid": "q0-0031",
+            "truth": "value-31"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0033",
+          "inputs": {
+            "question": "What is the value for item 33?",
+            "qid": "q0-0033",
+            "truth": "value-33"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0036",
+          "inputs": {
+            "question": "What is the value for item 36?",
+            "qid": "q0-0036",
+            "truth": "value-36"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0037",
+          "inputs": {
+            "question": "What is the value for item 37?",
+            "qid": "q0-0037",
+            "truth": "value-37"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0040",
+          "inputs": {
+            "question": "What is the value for item 40?",
+            "qid": "q0-0040",
+            "truth": "value-40"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0044",
+          "inputs": {
+            "question": "What is the value for item 44?",
+            "qid": "q0-0044",
+            "truth": "value-44"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0047",
+          "inputs": {
+            "question": "What is the value for item 47?",
+            "qid": "q0-0047",
+            "truth": "value-47"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0055",
+          "inputs": {
+            "question": "What is the value for item 55?",
+            "qid": "q0-0055",
+            "truth": "value-55"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0057",
+          "inputs": {
+            "question": "What is the value for item 57?",
+            "qid": "q0-0057",
+            "truth": "value-57"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0060",
+          "inputs": {
+            "question": "What is the value for item 60?",
+            "qid": "q0-0060",
+            "truth": "value-60"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0061",
+          "inputs": {
+            "question": "What is the value for item 61?",
+            "qid": "q0-0061",
+            "truth": "value-61"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0063",
+          "inputs": {
+            "question": "What is the value for item 63?",
+            "qid": "q0-0063",
+            "truth": "value-63"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0065",
+          "inputs": {
+            "question": "What is the value for item 65?",
+            "qid": "q0-0065",
+            "truth": "value-65"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0066",
+          "inputs": {
+            "question": "What is the value for item 66?",
+            "qid": "q0-0066",
+            "truth": "value-66"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0067",
+          "inputs": {
+            "question": "What is the value for item 67?",
+            "qid": "q0-0067",
+            "truth": "value-67"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0069",
+          "inputs": {
+            "question": "What is the value for item 69?",
+            "qid": "q0-0069",
+            "truth": "value-69"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0074",
+          "inputs": {
+            "question": "What is the value for item 74?",
+            "qid": "q0-0074",
+            "truth": "value-74"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0076",
+          "inputs": {
+            "question": "What is the value for item 76?",
+            "qid": "q0-0076",
+            "truth": "value-76"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        },
+        {
+          "example_id": "q0-0079",
+          "inputs": {
+            "question": "What is the value for item 79?",
+            "qid": "q0-0079",
+            "truth": "value-79"
+          },
+          "baseline": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.003675,
+            "calls": 3
+          },
+          "candidate": {
+            "input": 1200.0,
+            "output": 5.0,
+            "usd": 0.0030499999999999993,
+            "calls": 3
+          },
+          "total_delta": 0.0
+        }
+      ],
       "pairwise": {
         "n": 20,
         "candidate_wins": 5,

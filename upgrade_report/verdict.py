@@ -62,6 +62,13 @@ def decide(metrics: list[MetricResult], slices: list[SliceResult], behavior: dic
     for s in slices:
         for technical, plain in zip(s.regressions, s.plain_regressions, strict=True):
             caveats.add(technical, plain)
+    if primary.status == "inconclusive":
+        caveats.add(
+            f"possible regression on {primary.name}: Δ {primary.delta:+.3f}, CI [{primary.ci[0]:+.3f}, "
+            f"{primary.ci[1]:+.3f}] reaches past the margin {margin:+.3f} but includes zero; "
+            "add examples to settle it",
+            f"{primary_label.capitalize()} may be lower than today, but the test cannot tell for sure.",
+        )
     if primary.mde is not None and primary.mde > abs(margin):
         caveats.add(
             f"MDE {primary.mde:.3f} for {primary.name} is larger than the margin {abs(margin):.3f}: "
@@ -69,7 +76,7 @@ def decide(metrics: list[MetricResult], slices: list[SliceResult], behavior: dic
             f"The test set is too small to rule out a drop in {primary_label} of the size that matters; "
             "more test questions would make the conclusion firm.",
         )
-    elif not primary.blocking and primary.ci is not None and primary.ci[0] < margin:
+    elif primary.status == "within_noise" and primary.ci is not None and primary.ci[0] < margin:
         caveats.add(
             f"non-inferiority not established for {primary.name}: CI lower bound {primary.ci[0]:+.3f} is below "
             f"the margin {margin:+.3f}, although the difference is within noise",

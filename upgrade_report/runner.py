@@ -8,13 +8,13 @@ import random
 import threading
 import time
 import traceback
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import Any, Callable
 
 from .cache import Cache
 from .config import ArmConfig
 from .dataset import Example
+from .pool import run_all
 from .records import ArmRun, RunRecord
 from .usage import UsageCollector, activate, deactivate, normalize_usage
 
@@ -137,8 +137,5 @@ class Runner:
             return
         self._done = 0
         total = len(tasks)
-        with ThreadPoolExecutor(max_workers=self.concurrency) as pool:
-            # The pool starts tasks in submission order, which preserves interleaving.
-            futures = [pool.submit(self._execute, t, total) for t in tasks]
-            for f in futures:
-                f.result()
+        # Tasks start in submission order, which preserves interleaving.
+        run_all(lambda t: self._execute(t, total), tasks, self.concurrency)
